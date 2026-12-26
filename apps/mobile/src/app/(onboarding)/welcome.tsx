@@ -1,5 +1,7 @@
 import { router } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Linking, StyleSheet, Text, View } from 'react-native';
+import { aboutLinks, aboutLinksConfig } from '../../about/about';
 import { Button } from '../../components/Button';
 import { HeroSplit } from '../../components/HeroSplit';
 import { DemoWelcomeLink } from '../../demo/ui';
@@ -9,6 +11,33 @@ import { strings } from '../../strings';
 import { lightTheme as theme } from '../../theme/tokens';
 
 const s = strings.onboarding.welcome;
+
+/** The privacy policy, before anything is entered; opens in the system browser (§10.2). */
+function PrivacyPolicyLink() {
+  const [openFailed, setOpenFailed] = useState(false);
+  const link = aboutLinks(aboutLinksConfig).find((l) => l.kind === 'privacy');
+  if (link === undefined) return null;
+  return (
+    <>
+      <Button
+        label={strings.about.privacy}
+        variant="text"
+        accessibilityHint={strings.about.privacyHint}
+        onPress={() => {
+          setOpenFailed(false);
+          Linking.openURL(link.url).catch(() => {
+            setOpenFailed(true);
+          });
+        }}
+      />
+      {openFailed && (
+        <Text style={styles.error} accessibilityLiveRegion="polite">
+          {strings.about.openFailed}
+        </Text>
+      )}
+    </>
+  );
+}
 
 /** 01-welcome: what the app does, no sign-up, and the independence and estimates notice (§11). */
 export default function Welcome() {
@@ -26,6 +55,7 @@ export default function Welcome() {
             }}
           />
           <DemoWelcomeLink />
+          <PrivacyPolicyLink />
           <Text style={styles.disclaimer}>{s.disclaimer}</Text>
         </>
       }
@@ -56,5 +86,6 @@ const styles = StyleSheet.create({
   point: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.blockGap },
   dot: { width: 10, height: 10, borderRadius: theme.radii.pill, backgroundColor: c.accent },
   pointText: { ...theme.type.body, color: c.ink, flex: 1 },
+  error: { ...theme.type.body, color: c.warn, textAlign: 'center' },
   disclaimer: { ...theme.type.secondary, color: c.muted, textAlign: 'center' },
 });

@@ -81,6 +81,27 @@ describe('aboutLinks', () => {
   });
 });
 
+describe('privacy, before anything is entered (docs/SPEC.md §9)', () => {
+  it('the welcome screen links the privacy policy from the shared config', () => {
+    const screen = readFileSync(
+      new URL('../app/(onboarding)/welcome.tsx', import.meta.url),
+      'utf8',
+    );
+    expect(screen).toContain('<PrivacyPolicyLink />');
+    expect(screen).toMatch(
+      /aboutLinks\(aboutLinksConfig\)\.find\(\(l\) => l\.kind === 'privacy'\)/,
+    );
+  });
+
+  it('the import screen says the file stays on the phone but confirmed classes go to our server', () => {
+    // As site/privacy.html says: "only the classes you confirm are sent to us".
+    expect(en.timetableImport.privacy).toMatch(/file is read on this phone and is not stored/);
+    expect(en.timetableImport.privacy).toMatch(/classes you confirm are saved on our server/);
+    const panel = readFileSync(new URL('../timetable/UploadPanel.tsx', import.meta.url), 'utf8');
+    expect(panel).toContain('{s.privacy}');
+  });
+});
+
 describe('data credits (§11 and CLAUDE.md "Legal one-liners": attributions owed)', () => {
   it('credits OpenStreetMap in its own words, linking its copyright page', () => {
     expect(en.about.osm).toBe('© OpenStreetMap contributors');

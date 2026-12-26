@@ -2425,3 +2425,8 @@ tell the founder.
 **2026-12-26: The name "Floki" was checked in the trademark registers (founder).** Canada's register has no
 "Floki" mark. The United States has six live ones, none for apps or transit. Two travel apps already use
 the name, so the store listing name needs more words; it is not chosen yet.
+
+**2026-12-26: The app says where classes go before anything is entered (founder decision).** The import
+screen now says the classes a student confirms are saved on our server, next to the line that the file
+itself stays on the phone. The welcome screen links to the privacy policy. Both match `site/privacy.html`;
+nothing new is collected.
