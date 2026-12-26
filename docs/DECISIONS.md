@@ -2415,3 +2415,8 @@ separate from Fly, and is free at this size. It follows the entry of 2026-12-08:
 server is down the feeds are not checked. The state is in a Durable Object, because Cloudflare's key-value
 store can return an old value and would then email twice. It sees no user data. Its limit: if Cloudflare
 itself is down, nobody is told.
+
+**2026-12-26: The app says where classes go before anything is entered (founder decision).** The import
+screen now says the classes a student confirms are saved on our server, next to the line that the file
+itself stays on the phone. The welcome screen links to the privacy policy. Both match `site/privacy.html`;
+nothing new is collected.
