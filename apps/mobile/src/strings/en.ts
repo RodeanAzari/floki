@@ -286,7 +286,7 @@ const enStrings = {
     reading: 'Reading your timetable…',
     typeInstead: 'Type my classes in instead',
     privacy:
-      'Your file is read on this phone and is not stored. We never ask for your Western login.',
+      'Your file is read on this phone and is not stored. The classes you confirm are saved on our server, to time your alerts. We never ask for your Western login.',
     cancel: 'Cancel',
     cancelHint: 'Goes back without saving',
     errors: {
