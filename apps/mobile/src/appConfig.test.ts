@@ -89,8 +89,8 @@ describe('app.config.ts', () => {
     expect([...declared].filter((d) => !ours.has(d))).toEqual([]);
   });
 
-  it('uses one bundle ID for both platforms (DECISIONS 2026-11-26 "Bundle ID")', () => {
-    expect(APP_ID).toBe('dev.rodeanazari.bustle');
+  it('uses one bundle ID for both platforms (DECISIONS 2026-12-26 "App ID")', () => {
+    expect(APP_ID).toBe('ca.floki.app');
     expect(c.ios?.bundleIdentifier).toBe(APP_ID);
     expect(c.android?.package).toBe(APP_ID);
   });
