@@ -2416,6 +2416,16 @@ server is down the feeds are not checked. The state is in a Durable Object, beca
 store can return an old value and would then email twice. It sees no user data. Its limit: if Cloudflare
 itself is down, nobody is told.
 
+**2026-12-26: App ID: `ca.floki.app` (founder decision, H3).** It is the iOS bundle ID and the Android
+package name, from our own domain, and replaces the interim `dev.rodeanazari.bustle` (2026-11-26). The
+URL scheme changes with it, from `bustle` to `floki`. A phone treats the new ID as a different app: it
+installs beside the old one and needs setting up again. Still to do before the first store registration:
+tell the founder.
+
+**2026-12-26: The name "Floki" was checked in the trademark registers (founder).** Canada's register has no
+"Floki" mark. The United States has six live ones, none for apps or transit. Two travel apps already use
+the name, so the store listing name needs more words; it is not chosen yet.
+
 **2026-12-26: The app says where classes go before anything is entered (founder decision).** The import
 screen now says the classes a student confirms are saved on our server, next to the line that the file
 itself stays on the phone. The welcome screen links to the privacy policy. Both match `site/privacy.html`;

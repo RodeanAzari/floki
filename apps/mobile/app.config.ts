@@ -1,10 +1,9 @@
 import type { ExpoConfig } from 'expo/config';
 
-// Founder's interim pick (DECISIONS.md 2026-11-26 "Bundle ID"). This is the only place the ID
-// is set. It becomes permanent once registered with Apple or Google: ask the founders before
-// any App Store Connect or Play Console registration, TestFlight or Play upload; they may
-// switch to a better ID first.
-export const APP_ID = 'dev.rodeanazari.bustle';
+// The founder's permanent pick (DECISIONS.md 2026-12-26 "App ID"). This is the only place the ID
+// is set. It cannot change once registered with Apple or Google: tell the founders before the
+// first App Store Connect or Play Console registration, TestFlight or Play upload.
+export const APP_ID = 'ca.floki.app';
 
 /**
  * The EAS project `@bustle/bustle`, owned by the Expo organisation `bustle` (DECISIONS.md
@@ -89,7 +88,7 @@ export default function config(): ExpoConfig {
     name: 'Floki',
     slug: 'bustle',
     owner: EAS_OWNER,
-    scheme: 'bustle',
+    scheme: 'floki',
     version: '0.1.0',
     platforms: ['ios', 'android'],
     orientation: 'portrait',

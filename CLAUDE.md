@@ -39,7 +39,7 @@ automatically). A reference like "CLAUDE.md §5.5" in code or docs means §5.5 o
 - **Ask before you:** add a paid service; add a dependency over ~50 kB or with native code;
   collect any new data field (including a new stored setting); change anything in spec §9
   (privacy) or §10 (security); change store listing text; delete data or migrations; register
-  anything with Apple or Google (the bundle ID `dev.rodeanazari.bustle` is interim).
+  anything with Apple or Google (the app ID `ca.floki.app` is permanent once registered).
 - **Never:** ask for Western credentials or scrape behind Western's login; commit secrets or
   `.env*`; invent the shape of LTC data (capture real fixtures instead); use LTC or Western
   logos; add analytics, ad-network or tracking SDKs; touch the frozen `RodeanAzari/bustle`
@@ -91,16 +91,15 @@ business, personal details and open security gaps out of commits, PRs and public
 
 The product was "Bustle", then "Busward" for part of 2026-12-25. These live identifiers keep "bustle",
 because changing them breaks the installed app, the server or local setups: Fly app `bustle-api` and
-database `bustle-db`, Expo project `@bustle/bustle`, bundle ID, URL scheme, on-phone storage keys
-(`bustle.*`), `BUSTLE_API_URL`, and the local database user. Don't "fix" them; the bundle ID and scheme
-change with founder item H3. The founders' private folder is still `~/busward-private/`.
+database `bustle-db`, Expo project `@bustle/bustle`, on-phone storage keys (`bustle.*`),
+`BUSTLE_API_URL`, and the local database user. Don't "fix" them. The founders' private folder is still `~/busward-private/`.
 
 ## Build targets
 
 | Target | How |
 |---|---|
 | Android development build | EAS (`@bustle/bustle`), installed on a founder's phone |
-| iOS | Waits on Apple enrolment and a confirmed bundle ID (founder items H2, H3) |
+| iOS | Waits on Apple enrolment (founder item H2) |
 | Server | Fly.io app `bustle-api` (Toronto) + Managed Postgres `bustle-db`. Deploy by hand: `~/.fly/bin/flyctl deploy --app bustle-api --ha=false --remote-only`; migrations run as the release command. **Run `pnpm map:tiles` first in the checkout you deploy from** (git-ignored `data/map/`), or the Docker build fails |
 | Website | `site/` to Cloudflare (`floki.ca`, `wrangler.jsonc`). Deploy by hand: `npx wrangler@4 deploy` (needs `npx wrangler@4 login` once). Pages with a `<mark>` blank stay in `site/.assetsignore` |
 | Uptime monitor | `apps/monitor` to Cloudflare, emails the founder when the server or a feed is down. Deploy by hand from that folder: `npx wrangler@4 deploy` |
